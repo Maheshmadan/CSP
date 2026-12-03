@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-hostinger
+*.tsbuildinfo
+
+# Local environment overrides (VITE_* values are public, but keep local tweaks out of git)
+.env.local
+.env.*.local
+
+# Private backend configuration: NEVER commit real credentials
+backend/config/config.local.php
+csp-config.php
+
+# Design-tool export saved from the browser (a copy lives in design/)
+/.html

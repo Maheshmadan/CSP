@@ -1,0 +1,31 @@
+# CS Production API - Apache / LiteSpeed (Hostinger) rules
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS (skipped for local development hosts)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Only api/*.php is public. Everything else is blocked.
+  RewriteRule ^(config|lib|migrations|scripts)(/|$) - [F,L]
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule \.(sql|md|example|log|ini|sh|bak|dist)$ - [F,L,NC]
+</IfModule>
+
+# Fallback in case mod_rewrite is unavailable
+<FilesMatch "\.(sql|md|log|ini|sh|bak|dist)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # "set" (not "always set") replaces the copy PHP already sends, avoiding a duplicate header.
+  Header set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # HTTPS is enforced above; browsers ignore HSTS on plain-HTTP localhost.
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

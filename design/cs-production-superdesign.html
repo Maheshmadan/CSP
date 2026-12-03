@@ -1,0 +1,1115 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Production | Creative Content Agency</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --wobbly-md: 155px 25px 135px 25px / 25px 135px 25px 155px;
+      --paper: #fdfbf7;
+      --pencil: #2d2d2d;
+      --marker-red: #ff4d4d;
+      --pen-blue: #2d5da1;
+      --muted-paper: #e5e0d8;
+    }
+    body {
+      font-family: 'Patrick Hand', cursive;
+      color: var(--pencil);
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Kalam', cursive;
+    }
+    .paper-texture {
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--muted-paper) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    .wobbly-border {
+      border-radius: var(--wobbly);
+    }
+    .wobbly-md {
+      border-radius: var(--wobbly-md);
+    }
+    .hard-shadow {
+      box-shadow: 4px 4px 0px 0px var(--pencil);
+    }
+    .hard-shadow-lg {
+      box-shadow: 8px 8px 0px 0px var(--pencil);
+    }
+    .btn-press:active {
+      box-shadow: 0px 0px 0px 0px var(--pencil);
+      transform: translate(4px, 4px);
+    }
+    .tape-effect {
+      background: rgba(200, 200, 200, 0.4);
+      width: 80px;
+      height: 25px;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      border-radius: 2px;
+      z-index: 10;
+    }
+    .wavy-underline {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 20 50 10 T 100 10' stroke='%23ff4d4d' stroke-width='4' fill='none'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+      padding-bottom: 8px;
+    }
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    .animate-bounce-slow {
+      animation: bounce-slow 4s infinite ease-in-out;
+    }
+    @keyframes rotate-exc {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      75% { transform: rotate(-15deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .exc-mark { display: inline-block; animation: rotate-exc 2s infinite ease-in-out; }
+    .service-modal:target { display: flex !important; }
+    #contact-modal:target { display: flex !important; }
+    #portfolio-modal:target { display: flex !important; }
+  </style>
+
+<meta name="preview-version" content="45cd077d-dd03-425a-a16a-463044f659c6">
+<meta name="preview-timestamp" content="2026-12-03T17:36:22.890Z">
+
+<style>
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+    display: none !important; width: 0 !important; height: 0 !important;
+  }
+  html, body, * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+</style>
+<style>
+          body:not(.sd-ready) { opacity: 0 !important; }
+          body.sd-ready { opacity: 1 !important; transition: opacity 0.1s ease-in; }
+          sd-component { display: block; }
+        </style>
+
+<script type="module">
+  (function() {
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
+<script type="module">
+    // SuperDesign Runtime
+    console.log('[SuperDesign] Preview loaded for versionId:', "45cd077d-dd03-425a-a16a-463044f659c6");
+
+    window.__SUPERDESIGN_PREVIEW__ = {
+      versionId: "45cd077d-dd03-425a-a16a-463044f659c6",
+      timestamp: "2026-12-03T17:36:22.890Z",
+      _modernScreenshotModule: null,
+
+      sendMessage: function(type, data) {
+        if (window.parent) {
+          window.parent.postMessage({
+            source: 'superdesign-preview',
+            type: type,
+            data: data,
+            versionId: this.versionId
+          }, '*');
+        }
+      },
+
+      ready: function() {
+        this.sendMessage('ready', { timestamp: Date.now() });
+      },
+
+      
+      _captureScreenshotInternal: async function() {
+        if (!this._modernScreenshotModule) {
+          console.log('[SuperDesign] Loading modern-screenshot library...');
+          this._modernScreenshotModule = await import('https://esm.sh/modern-screenshot@4.6.6');
+        }
+        var modernScreenshot = this._modernScreenshotModule;
+        if (!modernScreenshot || !modernScreenshot.domToCanvas) {
+          throw new Error('modern-screenshot library not loaded');
+        }
+
+        var scrollX = window.scrollX || window.pageXOffset;
+        var scrollY = window.scrollY || window.pageYOffset;
+        var viewportWidth = window.innerWidth;
+        var viewportHeight = window.innerHeight;
+        var documentWidth = Math.max(
+          document.documentElement.scrollWidth,
+          document.documentElement.offsetWidth,
+          document.documentElement.clientWidth,
+          document.body.scrollWidth,
+          document.body.offsetWidth
+        );
+        var documentHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.documentElement.offsetHeight,
+          document.documentElement.clientHeight,
+          document.body.scrollHeight,
+          document.body.offsetHeight
+        );
+
+        var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        var pixelRatio = isMobile ? 1 : (window.devicePixelRatio || 1);
+
+        var dataUrl;
+
+        if (isMobile) {
+          var wrapper = document.createElement('div');
+          wrapper.style.cssText = 'position:fixed;top:0;left:0;width:' + viewportWidth + 'px;height:' + viewportHeight + 'px;overflow:hidden;z-index:999999;pointer-events:none;';
+          var clone = document.body.cloneNode(true);
+          clone.style.cssText = 'position:absolute;top:' + (-scrollY) + 'px;left:' + (-scrollX) + 'px;margin:0;width:' + documentWidth + 'px;';
+          wrapper.appendChild(clone);
+          document.body.appendChild(wrapper);
+          try {
+            var viewportCanvas = await modernScreenshot.domToCanvas(wrapper, {
+              scale: 1, backgroundColor: '#ffffff',
+              width: viewportWidth, height: viewportHeight,
+            });
+            dataUrl = viewportCanvas.toDataURL('image/png', 0.5);
+          } finally {
+            document.body.removeChild(wrapper);
+          }
+        } else {
+          var fullCanvas = await modernScreenshot.domToCanvas(document.documentElement, {
+            scale: pixelRatio, backgroundColor: '#ffffff',
+            width: documentWidth, height: documentHeight,
+          });
+          var viewportCanvas = document.createElement('canvas');
+          viewportCanvas.width = viewportWidth * pixelRatio;
+          viewportCanvas.height = viewportHeight * pixelRatio;
+          var ctx = viewportCanvas.getContext('2d');
+          if (!ctx) throw new Error('Failed to get canvas context');
+          ctx.drawImage(
+            fullCanvas,
+            scrollX * pixelRatio, scrollY * pixelRatio,
+            viewportWidth * pixelRatio, viewportHeight * pixelRatio,
+            0, 0, viewportWidth * pixelRatio, viewportHeight * pixelRatio
+          );
+          dataUrl = viewportCanvas.toDataURL('image/png', 1.0);
+        }
+
+        if (!dataUrl || !dataUrl.startsWith('data:image/png;base64,') || dataUrl.length < 100) {
+          throw new Error('Invalid screenshot data');
+        }
+
+        return {
+          dataUrl: dataUrl,
+          viewportWidth: viewportWidth,
+          viewportHeight: viewportHeight,
+          pixelRatio: pixelRatio
+        };
+      },
+
+      autoCapture: async function() {
+        if (window === window.parent) return;
+        try {
+          var result = await this._captureScreenshotInternal();
+          this.sendMessage('auto-screenshot', {
+            dataUrl: result.dataUrl,
+            timestamp: Date.now(),
+            viewportWidth: result.viewportWidth,
+            viewportHeight: result.viewportHeight,
+            pixelRatio: result.pixelRatio,
+          });
+        } catch (error) {
+          console.error('[SuperDesign] Auto-capture failed:', error);
+        }
+      },
+
+      captureScreenshot: async function(requestId, autoCaptureId) {
+        try {
+          this._currentRequestId = requestId;
+          this._currentAutoCaptureId = autoCaptureId;
+          var result = await this._captureScreenshotInternal();
+          this.sendMessage('screenshot-captured', {
+            dataUrl: result.dataUrl,
+            timestamp: Date.now(),
+            viewportWidth: result.viewportWidth,
+            viewportHeight: result.viewportHeight,
+            pixelRatio: result.pixelRatio,
+            requestId: this._currentRequestId,
+            autoCaptureId: this._currentAutoCaptureId
+          });
+          return result.dataUrl;
+        } catch (error) {
+          console.error('[SuperDesign] Screenshot capture failed:', error);
+          this.sendMessage('screenshot-error', {
+            error: error.message || String(error),
+            timestamp: Date.now(),
+            requestId: this._currentRequestId,
+            autoCaptureId: this._currentAutoCaptureId
+          });
+          throw error;
+        }
+      }
+  
+    };
+
+    
+    // Font loading helpers
+    window.__SUPERDESIGN_PREVIEW__.loadedFonts = new Set();
+    window.__SUPERDESIGN_PREVIEW__.loadGoogleFont = function(fontFamily) {
+      if (!fontFamily || this.loadedFonts.has(fontFamily)) return;
+      if (fontFamily.startsWith('Custom-')) return;
+
+      var systemFonts = ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI',
+        'Roboto', 'Helvetica', 'Arial', 'sans-serif', 'Georgia', 'Times New Roman',
+        'Times', 'serif', 'Menlo', 'Monaco', 'Consolas', 'Courier New', 'monospace'];
+      if (systemFonts.some(function(sf) { return fontFamily.toLowerCase().includes(sf.toLowerCase()); })) return;
+
+      if (!document.querySelector('link[href*="fonts.googleapis.com"]')) {
+        var preconnect1 = document.createElement('link');
+        preconnect1.rel = 'preconnect';
+        preconnect1.href = 'https://fonts.googleapis.com';
+        document.head.appendChild(preconnect1);
+        var preconnect2 = document.createElement('link');
+        preconnect2.rel = 'preconnect';
+        preconnect2.href = 'https://fonts.gstatic.com';
+        preconnect2.crossOrigin = 'anonymous';
+        document.head.appendChild(preconnect2);
+      }
+
+      var linkId = 'google-font-' + fontFamily.replace(/\\s+/g, '-').toLowerCase();
+      if (!document.getElementById(linkId)) {
+        var link = document.createElement('link');
+        link.id = linkId;
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontFamily) + ':wght@400;500;600;700&display=swap';
+        link.onerror = function() { console.error('[SuperDesign] Failed to load Google Font:', fontFamily); };
+        document.head.appendChild(link);
+      }
+      this.loadedFonts.add(fontFamily);
+    };
+
+    window.__SUPERDESIGN_PREVIEW__.loadedCustomFonts = new Set();
+    window.__SUPERDESIGN_PREVIEW__.loadCustomFont = function(fontInfo) {
+      if (!fontInfo || !fontInfo.family || !fontInfo.url) return;
+      if (this.loadedCustomFonts.has(fontInfo.family)) return;
+      var styleId = 'custom-font-' + fontInfo.family.replace(/[^a-zA-Z0-9]/g, '-');
+      if (document.getElementById(styleId)) return;
+      var style = document.createElement('style');
+      style.id = styleId;
+      style.textContent = '@font-face { ' +
+        'font-family: "' + fontInfo.family + '"; ' +
+        'src: url("' + fontInfo.url + '") format("' + (fontInfo.format || 'woff2') + '"); ' +
+        'font-weight: 100 900; font-style: normal; font-display: swap; }';
+      document.head.appendChild(style);
+      this.loadedCustomFonts.add(fontInfo.family);
+    };
+  
+    
+    // Theme sync
+    window.__SUPERDESIGN_PREVIEW__.applyTheme = function(payload, isDark) {
+      var root = document.documentElement;
+      var colorVars = isDark ? payload.dark : payload.light;
+      for (var name in colorVars) {
+        if (colorVars.hasOwnProperty(name)) {
+          root.style.setProperty(name, colorVars[name]);
+        }
+      }
+
+      if (payload.customFonts && Array.isArray(payload.customFonts)) {
+        payload.customFonts.forEach(function(fontInfo) {
+          window.__SUPERDESIGN_PREVIEW__.loadCustomFont(fontInfo);
+        });
+      }
+
+      if (payload.typography) {
+        var t = payload.typography;
+        if (t.fontSans && !t.fontSans.startsWith('Custom-')) window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(t.fontSans);
+        if (t.fontSerif && !t.fontSerif.startsWith('Custom-')) window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(t.fontSerif);
+        if (t.fontMono && !t.fontMono.startsWith('Custom-')) window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(t.fontMono);
+
+        var formatFontValue = function(ff) {
+          if (!ff) return ff;
+          var first = ff.split(',')[0].trim().replace(/^["']|["']$/g, '');
+          return first.startsWith('var(') ? first : '"' + first + '"';
+        };
+        root.style.setProperty('--font-sans', formatFontValue(t.fontSans));
+        root.style.setProperty('--font-serif', formatFontValue(t.fontSerif));
+        root.style.setProperty('--font-mono', formatFontValue(t.fontMono));
+        root.style.setProperty('--font-size', t.fontSize);
+        root.style.setProperty('--line-height', t.lineHeight);
+        root.style.setProperty('--letter-spacing-body', t.letterSpacing);
+        root.style.setProperty('--letter-spacing-heading', t.headingLetterSpacing);
+        root.style.setProperty('--font-weight-regular', t.fontWeightRegular);
+        root.style.setProperty('--font-weight-bold', t.fontWeightBold);
+      }
+
+      if (payload.effects) {
+        root.style.setProperty('--radius', payload.effects.radius);
+        root.style.setProperty('--shadow', payload.effects.shadow);
+      }
+
+      if (isDark) { root.classList.add('dark'); } else { root.classList.remove('dark'); }
+    };
+  
+    
+    // Message listener
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'request-screenshot') {
+        if (window.__SUPERDESIGN_PREVIEW__) {
+          window.__SUPERDESIGN_PREVIEW__.captureScreenshot(event.data.requestId, event.data.autoCaptureId);
+        }
+      }
+
+      if (event.data && event.data.type === 'superdesign-theme-update') {
+        if (window.__SUPERDESIGN_PREVIEW__ && event.data.payload) {
+          var isDark = event.data.isDark || false;
+          window.__SUPERDESIGN_PREVIEW__.applyTheme(event.data.payload, isDark);
+          window.__SUPERDESIGN_PREVIEW__.sendMessage('theme-applied', { timestamp: Date.now(), isDark: isDark });
+        }
+      }
+
+      if (event.data && event.data.type === 'navigate-to-route') {
+        var route = event.data.route;
+        if (route) {
+          if (route === '/') {
+            if (window.location.hash) {
+              history.pushState(null, '', window.location.pathname + window.location.search);
+              window.dispatchEvent(new HashChangeEvent('hashchange'));
+            }
+          } else {
+            var newHash = '#' + route;
+            if (window.location.hash !== newHash) {
+              window.location.hash = route;
+            }
+          }
+        }
+      }
+    });
+  
+    
+    // Page lifecycle
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() { window.__SUPERDESIGN_PREVIEW__.ready(); });
+    } else {
+      window.__SUPERDESIGN_PREVIEW__.ready();
+    }
+
+    function onPageFullyLoaded() {
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          setTimeout(function() {
+            window.__SUPERDESIGN_PREVIEW__.sendMessage('loaded', { timestamp: Date.now() });
+          }, 1500);
+          // Auto-capture disabled for this preview type
+        });
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      onPageFullyLoaded();
+    } else {
+      window.addEventListener('load', onPageFullyLoaded);
+    }
+  
+  </script>
+<script type="module">
+  window.addEventListener('error', function(event) {
+    var msg = event.message || '';
+    var name = (event.error && event.error.name) || msg.split(':')[0] || '';
+    if (name === 'HierarchyRequestError' || msg.includes("Failed to execute 'appendChild' on 'Node'")) return;
+    if (window.__SUPERDESIGN_PREVIEW__) {
+      var err = event.error;
+      window.__SUPERDESIGN_PREVIEW__.sendMessage('error', {
+        message: event.message, filename: event.filename,
+        lineno: event.lineno, colno: event.colno,
+        name: (err && err.name) || name || 'Error',
+        stack: (err && err.stack) || null
+      });
+    }
+  });
+  window.addEventListener('unhandledrejection', function(event) {
+    var reason = event.reason;
+    var msg = (reason && reason.message) || (typeof reason === 'string' ? reason : '');
+    var name = (reason && reason.name) || 'UnhandledRejection';
+    if (name === 'HierarchyRequestError' || msg.includes("Failed to execute 'appendChild' on 'Node'")) return;
+    if (window.__SUPERDESIGN_PREVIEW__) {
+      window.__SUPERDESIGN_PREVIEW__.sendMessage('unhandled-rejection', {
+        reason: (reason && reason.message) || String(reason),
+        name: name,
+        stack: (reason && reason.stack) || null
+      });
+    }
+  });
+</script>
+<script type="module">import '/__visual-edit-bridge/iframe-runtime.mjs?v=81349612';</script>
+<script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js"></script>
+<script type="module">
+  (function() {
+    'use strict';
+
+    var MAX_RENDER_DEPTH = 5;
+
+    function showPage() {
+      document.body.classList.add('sd-ready');
+    }
+
+    var componentRegistry = new Map();
+    var instanceRegistry = new Map();
+    var API_BASE = "https://api.superdesign.dev";
+    var DRAFT_ID = "45cd077d-dd03-425a-a16a-463044f659c6";
+
+    function buildDefaultProps(definition) {
+      var defaultProps = {};
+      var props = definition.props;
+      if (!props || !Array.isArray(props)) return defaultProps;
+      for (var i = 0; i < props.length; i++) {
+        var prop = props[i];
+        if (prop.defaultValue === undefined) continue;
+        var path = prop.name.split('.');
+        var current = defaultProps;
+        for (var j = 0; j < path.length - 1; j++) {
+          var key = path[j];
+          if (!(key in current) || typeof current[key] !== 'object' || current[key] === null) {
+            current[key] = {};
+          }
+          current = current[key];
+        }
+        current[path[path.length - 1]] = prop.defaultValue;
+      }
+      return defaultProps;
+    }
+
+    function deepMerge(target, source) {
+      var result = Object.assign({}, target);
+      for (var key in source) {
+        if (!source.hasOwnProperty(key)) continue;
+        if (
+          source[key] && typeof source[key] === 'object' && !Array.isArray(source[key]) &&
+          result[key] && typeof result[key] === 'object' && !Array.isArray(result[key])
+        ) {
+          result[key] = deepMerge(result[key], source[key]);
+        } else {
+          result[key] = source[key];
+        }
+      }
+      return result;
+    }
+
+    function registerComponent(id, definition) {
+      componentRegistry.set(id, definition);
+      console.log('[SDComponent] Registered component:', id);
+    }
+
+    function renderComponent(element, depth) {
+      depth = depth || 0;
+      var componentId = element.getAttribute('componentid') || element.getAttribute('ref');
+      var instanceId = element.getAttribute('instance');
+      var propsAttr = element.getAttribute('props');
+
+      if (!componentId) {
+        console.warn('[SDComponent] Missing componentId attribute on sd-component');
+        return;
+      }
+
+      if (depth >= MAX_RENDER_DEPTH) {
+        console.warn('[SDComponent] Max render depth reached for:', componentId);
+        element.setAttribute('data-error', 'max-depth');
+        return;
+      }
+
+      var definition = componentRegistry.get(componentId);
+      if (!definition) {
+        console.warn('[SDComponent] Component not found:', componentId);
+        element.setAttribute('data-pending', 'true');
+        return;
+      }
+
+      var instanceProps = {};
+      if (propsAttr) {
+        try { instanceProps = JSON.parse(propsAttr); }
+        catch (e) { console.warn('[SDComponent] Invalid props JSON:', propsAttr); }
+      }
+
+      var defaultProps = buildDefaultProps(definition);
+      var finalProps = deepMerge(defaultProps, instanceProps);
+
+      element.innerHTML = definition.htmlContent;
+
+      if (window.PetiteVue) {
+        finalProps.$emit = function(eventName, payload) {
+          if (payload && typeof payload === 'object' && payload.href) {
+            window.location.href = payload.href;
+            return;
+          }
+          var customEvent = new CustomEvent('sd-' + eventName, {
+            detail: payload, bubbles: true, composed: true,
+          });
+          element.dispatchEvent(customEvent);
+        };
+        window.PetiteVue.createApp(finalProps).mount(element);
+      } else {
+        console.warn('[SDComponent] Petite-Vue not loaded, template syntax will not be resolved');
+      }
+
+      instanceRegistry.set(instanceId, {
+        componentId: componentId,
+        element: element,
+        props: finalProps,
+        version: definition.version,
+      });
+
+      element.removeAttribute('data-pending');
+      element.setAttribute('data-rendered', 'true');
+      element.setAttribute('data-version', String(definition.version));
+      console.log('[SDComponent] Rendered:', componentId, instanceId);
+
+      // Render any nested sd-component children that were just injected
+      var nestedElements = element.querySelectorAll('sd-component[componentid], sd-component[ref]');
+      if (nestedElements.length > 0) {
+        var missingIds = [];
+        nestedElements.forEach(function(nested) {
+          var nestedId = nested.getAttribute('componentid') || nested.getAttribute('ref');
+          if (nestedId && !componentRegistry.has(nestedId)) {
+            missingIds.push(nestedId);
+          }
+        });
+
+        if (missingIds.length > 0) {
+          // Fetch missing nested components, then render
+          loadComponentsByIds(missingIds).then(function() {
+            nestedElements.forEach(function(nested) {
+              if (!nested.getAttribute('data-rendered')) {
+                renderComponent(nested, depth + 1);
+              }
+            });
+          });
+        } else {
+          // All nested definitions already loaded — render immediately
+          nestedElements.forEach(function(nested) {
+            if (!nested.getAttribute('data-rendered')) {
+              renderComponent(nested, depth + 1);
+            }
+          });
+        }
+      }
+    }
+
+    function updateComponentInstances(componentId) {
+      var elements = document.querySelectorAll('sd-component[componentid="' + componentId + '"], sd-component[ref="' + componentId + '"]');
+      elements.forEach(function(el) { renderComponent(el); });
+    }
+
+    function initializeComponents() {
+      var elements = document.querySelectorAll('sd-component[componentid], sd-component[ref]');
+      elements.forEach(function(el) {
+        if (!el.getAttribute('data-rendered')) { renderComponent(el); }
+      });
+    }
+
+    async function loadComponentsByIds(ids) {
+      if (!ids || ids.length === 0) return;
+      // Deduplicate and filter already-loaded
+      var uniqueIds = ids.filter(function(id, i, arr) {
+        return arr.indexOf(id) === i && !componentRegistry.has(id);
+      });
+      if (uniqueIds.length === 0) return;
+
+      try {
+        console.log('[SDComponent] Batch loading components:', uniqueIds);
+        var response = await fetch(API_BASE + '/v1/design-drafts/components/batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ componentIds: uniqueIds }),
+        });
+        if (!response.ok) throw new Error('Batch load failed: ' + response.status);
+        var components = await response.json();
+        console.log('[SDComponent] Batch loaded', components.length, 'components');
+        components.forEach(function(comp) { registerComponent(comp.id, comp); });
+      } catch (error) {
+        console.error('[SDComponent] Failed to batch load components:', error);
+      }
+    }
+
+    async function loadComponentsForDraft() {
+      if (!DRAFT_ID) {
+        console.warn('[SDComponent] No draft ID configured');
+        showPage();
+        return;
+      }
+      try {
+        console.log('[SDComponent] Loading components for draft:', DRAFT_ID);
+        var response = await fetch(API_BASE + '/v1/design-drafts/' + DRAFT_ID + '/components', {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' },
+        });
+        if (!response.ok) throw new Error('Failed to load components: ' + response.status);
+        var components = await response.json();
+        console.log('[SDComponent] Loaded', components.length, 'components');
+        components.forEach(function(comp) { registerComponent(comp.id, comp); });
+        initializeComponents();
+        showPage();
+      } catch (error) {
+        console.error('[SDComponent] Failed to load components:', error);
+        showPage();
+      }
+    }
+
+    function findReferencedComponents() {
+      var elements = document.querySelectorAll('sd-component[componentid], sd-component[ref]');
+      var ids = new Set();
+      elements.forEach(function(el) {
+        var ref = el.getAttribute('componentid') || el.getAttribute('ref');
+        if (ref) ids.add(ref);
+      });
+      return Array.from(ids);
+    }
+
+    window.__SD_COMPONENTS__ = {
+      register: registerComponent,
+      render: renderComponent,
+      update: updateComponentInstances,
+      loadForDraft: loadComponentsForDraft,
+      loadByIds: loadComponentsByIds,
+      init: initializeComponents,
+      findRefs: findReferencedComponents,
+      getRegistry: function() { return componentRegistry; },
+      getInstances: function() { return instanceRegistry; },
+      getDraftId: function() { return DRAFT_ID; },
+    };
+
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'SD_COMPONENT_UPDATE') {
+        var cId = event.data.componentId;
+        var def = event.data.definition;
+        if (cId && def) { registerComponent(cId, def); updateComponentInstances(cId); }
+      }
+      if (event.data && event.data.type === 'SD_COMPONENTS_REGISTER') {
+        var comps = event.data.components;
+        if (Array.isArray(comps)) {
+          comps.forEach(function(c) { registerComponent(c.id, c); });
+          initializeComponents();
+        }
+      }
+    });
+
+    function bootComponents() {
+      // Pre-register components from __SD_COMPONENT_PRELOAD__ (injected by backend for standalone previews)
+      if (window.__SD_COMPONENT_PRELOAD__ && Array.isArray(window.__SD_COMPONENT_PRELOAD__)) {
+        console.log('[SDComponent] Pre-registering', window.__SD_COMPONENT_PRELOAD__.length, 'preloaded components');
+        window.__SD_COMPONENT_PRELOAD__.forEach(function(comp) {
+          registerComponent(comp.id, comp);
+        });
+      }
+
+      var refs = findReferencedComponents();
+      var unloaded = refs.filter(function(id) { return !componentRegistry.has(id); });
+
+      if (unloaded.length > 0) {
+        if (DRAFT_ID) {
+          loadComponentsForDraft();
+        } else {
+          // No draft ID — try batch loading the missing IDs directly
+          loadComponentsByIds(unloaded).then(function() {
+            initializeComponents();
+            showPage();
+          });
+        }
+      } else if (refs.length > 0) {
+        // All components already registered (e.g. from preload) — render immediately
+        initializeComponents();
+        showPage();
+      } else {
+        showPage();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootComponents);
+    } else {
+      bootComponents();
+    }
+
+    var observer = new MutationObserver(function(mutations) {
+      var hasNew = false;
+      mutations.forEach(function(m) {
+        m.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) {
+            if (node.tagName === 'SD-COMPONENT') { hasNew = true; }
+            else if (node.querySelector) {
+              if (node.querySelectorAll('sd-component[componentid], sd-component[ref]').length > 0) hasNew = true;
+            }
+          }
+        });
+      });
+      if (hasNew) {
+        var refs = findReferencedComponents();
+        var unloaded = refs.filter(function(id) { return !componentRegistry.has(id); });
+        if (unloaded.length > 0) {
+          loadComponentsByIds(unloaded).then(function() {
+            initializeComponents();
+          });
+        } else {
+          initializeComponents();
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    console.log('[SDComponent] Runtime initialized');
+  })();
+  </script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-inset-4{inset:-1rem}.right-4{right:1rem}.top-4{top:1rem}.-bottom-10{bottom:-2.5rem}.-left-10{left:-2.5rem}.bottom-6{bottom:1.5rem}.left-6{left:1.5rem}.right-6{right:1.5rem}.top-6{top:1.5rem}.-top-3{top:-0.75rem}.left-1\/2{left:50%}.bottom-4{bottom:1rem}.z-50{z-index:50}.z-\[100\]{z-index:100}.-z-10{z-index:-10}.z-10{z-index:10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-6{margin-bottom:1.5rem}.mt-4{margin-top:1rem}.mb-12{margin-bottom:3rem}.mb-4{margin-bottom:1rem}.mb-20{margin-bottom:5rem}.mb-16{margin-bottom:4rem}.mb-1{margin-bottom:0.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-48{height:12rem}.h-12{height:3rem}.h-16{height:4rem}.h-24{height:6rem}.h-auto{height:auto}.h-6{height:1.5rem}.h-32{height:8rem}.min-h-screen{min-height:100vh}.w-full{width:100%}.w-12{width:3rem}.w-16{width:4rem}.w-24{width:6rem}.w-6{width:1.5rem}.w-32{width:8rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.max-w-sm{max-width:24rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-1{--tw-rotate:1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-1{--tw-rotate:-1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-2{--tw-rotate:-2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-2{--tw-rotate:2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-3{--tw-rotate:3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-12{--tw-rotate:12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-8{gap:2rem}.gap-12{gap:3rem}.gap-10{gap:2.5rem}.gap-4{gap:1rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.rounded-full{border-radius:9999px}.border-\[3px\]{border-width:3px}.border-\[4px\]{border-width:4px}.border-2{border-width:2px}.border-y-2{border-top-width:2px;border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-r-4{border-right-width:4px}.border-t-4{border-top-width:4px}.border-t-2{border-top-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--pencil\)\]{border-color:var(--pencil)}.border-\[var\(--muted-paper\)\]{border-color:var(--muted-paper)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[var\(--marker-red\)\]{background-color:var(--marker-red)}.bg-\[var\(--muted-paper\)\]{background-color:var(--muted-paper)}.bg-\[\#fff9c4\]{--tw-bg-opacity:1;background-color:rgb(255 249 196 / var(--tw-bg-opacity, 1))}.bg-\[\#e3f2fd\]{--tw-bg-opacity:1;background-color:rgb(227 242 253 / var(--tw-bg-opacity, 1))}.bg-white\/40{background-color:rgb(255 255 255 / 0.4)}.bg-\[var\(--pen-blue\)\]{background-color:var(--pen-blue)}.p-10{padding:2.5rem}.p-4{padding:1rem}.p-3{padding:0.75rem}.p-8{padding:2rem}.p-6{padding:1.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-4{padding-left:1rem;padding-right:1rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pl-6{padding-left:1.5rem}.pt-1{padding-top:0.25rem}.pb-12{padding-bottom:3rem}.pt-12{padding-top:3rem}.pt-24{padding-top:6rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-6xl{font-size:3.75rem;line-height:1}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.italic{font-style:italic}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.text-\[var\(--marker-red\)\]{color:var(--marker-red)}.text-\[var\(--pencil\)\]{color:var(--pencil)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[var\(--pen-blue\)\]{color:var(--pen-blue)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dashed{-webkit-text-decoration-style:dashed;text-decoration-style:dashed}.underline-offset-8{text-underline-offset:8px}.opacity-70{opacity:0.7}.opacity-30{opacity:0.3}.opacity-90{opacity:0.9}.opacity-80{opacity:0.8}.opacity-60{opacity:0.6}.opacity-20{opacity:0.2}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:translate-x-1:hover{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:translate-y-1:hover{--tw-translate-y:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-rotate-1:hover{--tw-rotate:-1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-1:hover{--tw-rotate:1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-2:hover{--tw-rotate:2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-rotate-2:hover{--tw-rotate:-2deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-0:hover{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-\[var\(--marker-red\)\]:hover{background-color:var(--marker-red)}.hover\:bg-\[var\(--pen-blue\)\]:hover{background-color:var(--pen-blue)}.hover\:bg-\[\#25D366\]:hover{--tw-bg-opacity:1;background-color:rgb(37 211 102 / var(--tw-bg-opacity, 1))}.hover\:text-\[var\(--marker-red\)\]:hover{color:var(--marker-red)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-\[0px_0px_0px_0px\]:hover{--tw-shadow:0px 0px 0px 0px;--tw-shadow-colored:0px 0px 0px 0px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:grayscale-0:hover{--tw-grayscale:grayscale(0);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:bg-\[var\(--paper\)\]:focus{background-color:var(--paper)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:bg-\[var\(--marker-red\)\]{background-color:var(--marker-red)}.group:hover .group-hover\:bg-\[var\(--pen-blue\)\]{background-color:var(--pen-blue)}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-8xl{font-size:6rem;line-height:1}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="sd-ready">
+  <div class="min-h-screen paper-texture overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="max-w-6xl mx-auto px-6 py-8 flex justify-between items-center relative z-50">
+      <a href="#" id="nav-logo" class="text-3xl font-bold tracking-tight text-[var(--pencil)]">
+        CS <span class="text-[var(--marker-red)]">Production</span>
+      </a>
+      <div class="hidden md:flex gap-8 items-center">
+        <a href="#services" id="nav-services-link" class="text-xl hover:text-[var(--marker-red)] transition-colors">Services</a>
+        <a href="#case-studies" id="nav-case-studies-link" class="text-xl hover:text-[var(--marker-red)] transition-colors">Case Studies</a>
+        <a href="#team" id="nav-team-link" class="text-xl hover:text-[var(--marker-red)] transition-colors">Team</a>
+        <a href="#contact-modal" id="nav-contact-btn" class="px-6 py-2 border-[3px] border-[var(--pencil)] wobbly-border hard-shadow bg-white text-xl font-bold hover:bg-[var(--marker-red)] hover:text-white transition-all btn-press">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Modals -->
+    <div id="contact-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-white border-[4px] border-[var(--pencil)] wobbly-md hard-shadow-lg p-10 max-w-md w-full relative rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)] transition-colors" id="close-contact-modal">
+          <iconify-icon icon="lucide:x-circle"></iconify-icon>
+        </a>
+        <h2 class="text-4xl mb-6 text-center">Let's Talk!</h2>
+        <form class="space-y-6">
+          <div class="space-y-2">
+            <label class="text-xl block">Email-ID</label>
+            <input type="email" class="w-full border-[3px] border-[var(--pencil)] wobbly-border p-3 text-xl focus:outline-none focus:bg-[var(--paper)] transition-all" placeholder="your@email.com" required="">
+          </div>
+          <div class="space-y-2">
+            <label class="text-xl block">Contact Number</label>
+            <input type="tel" class="w-full border-[3px] border-[var(--pencil)] wobbly-border p-3 text-xl focus:outline-none focus:bg-[var(--paper)] transition-all" placeholder="+1 (555) 000-0000" required="">
+          </div>
+          <button type="submit" class="w-full py-4 bg-[var(--marker-red)] text-white border-[3px] border-[var(--pencil)] wobbly-border hard-shadow text-2xl font-bold hover:translate-x-1 hover:translate-y-1 hover:shadow-[0px_0px_0px_0px] transition-all btn-press mt-4" id="submit-contact-form">
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div id="portfolio-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+      <div class="bg-white border-[4px] border-[var(--pencil)] wobbly-md hard-shadow-lg p-8 max-w-5xl w-full relative">
+        <a href="#" class="absolute top-4 right-4 text-4xl hover:text-[var(--marker-red)] transition-colors" id="close-portfolio-modal">
+          <iconify-icon icon="lucide:x-circle"></iconify-icon>
+        </a>
+        <h2 class="text-5xl mb-12 text-center underline decoration-dashed underline-offset-8">Our Full Portfolio</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 rotate-1">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">Documentary Project A</h4>
+            <p class="opacity-70">Long-form feature for TechCorp.</p>
+          </div>
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 -rotate-1">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">Viral Reel Pack X</h4>
+            <p class="opacity-70">30-day vertical content strategy.</p>
+          </div>
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 rotate-2">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">Ad Campaign 2024</h4>
+            <p class="opacity-70">Nationwide social media ads.</p>
+          </div>
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 -rotate-2">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">3D Intro Animation</h4>
+            <p class="opacity-70">High-end CGI intro for vloggers.</p>
+          </div>
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 rotate-1">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">Podcast Season 1</h4>
+            <p class="opacity-70">Audio &amp; Video production.</p>
+          </div>
+          <div class="border-[3px] border-[var(--pencil)] wobbly-md p-4 -rotate-1">
+            <div class="bg-[var(--muted-paper)] h-48 mb-4 wobbly-md"></div>
+            <h4 class="text-2xl">Creative Commercial</h4>
+            <p class="opacity-70">Bespoke brand story.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Modals -->
+    <div id="service-docs" class="service-modal fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-white border-[4px] border-[var(--pencil)] wobbly-md p-10 max-w-xl w-full relative rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)]"><iconify-icon icon="lucide:x-circle"></iconify-icon></a>
+        <h2 class="text-4xl mb-4">Documentaries</h2>
+        <p class="text-xl mb-6">Our cinematic documentaries are designed to tell your brand's deep history and mission. We provide full scripts, professional lighting, multi-camera setups, and expert storytelling that builds immense trust with your audience.</p>
+        <ul class="list-disc pl-6 text-lg space-y-2">
+          <li>Cinematic Color Grading</li>
+          <li>Interviews &amp; On-location Shoots</li>
+          <li>Motion Graphics Support</li>
+        </ul>
+      </div>
+    </div>
+    <div id="service-reels" class="service-modal fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-[#fff9c4] border-[4px] border-[var(--pencil)] wobbly-md p-10 max-w-xl w-full relative -rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)]"><iconify-icon icon="lucide:x-circle"></iconify-icon></a>
+        <h2 class="text-4xl mb-4">Viral Reels</h2>
+        <p class="text-xl mb-6">High-impact vertical video optimized for Instagram, TikTok, and YouTube Shorts. We focus on hooks, trends, and snappy editing that keeps retention rates through the roof.</p>
+      </div>
+    </div>
+    <div id="service-ads" class="service-modal fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-white border-[4px] border-[var(--pencil)] wobbly-md p-10 max-w-xl w-full relative rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)]"><iconify-icon icon="lucide:x-circle"></iconify-icon></a>
+        <h2 class="text-4xl mb-4">Advertising</h2>
+        <p class="text-xl mb-6">Professional ad creation across all social platforms. We help with creative testing, conversion-focused visuals, and high-quality production that turns viewers into buyers.</p>
+      </div>
+    </div>
+    <div id="service-pod" class="service-modal fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-[#e3f2fd] border-[4px] border-[var(--pencil)] wobbly-md p-10 max-w-xl w-full relative -rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)]"><iconify-icon icon="lucide:x-circle"></iconify-icon></a>
+        <h2 class="text-4xl mb-4">Podcasts</h2>
+        <p class="text-xl mb-6">End-to-end podcast production. From studio setup advice to professional multi-cam video editing and audio mastering. We make you sound like a pro.</p>
+      </div>
+    </div>
+    <div id="service-3d" class="service-modal fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-[#fff9c4] border-[4px] border-[var(--pencil)] wobbly-md p-10 max-w-xl w-full relative rotate-1">
+        <a href="#" class="absolute top-4 right-4 text-3xl hover:text-[var(--marker-red)]"><iconify-icon icon="lucide:x-circle"></iconify-icon></a>
+        <h2 class="text-4xl mb-4">3D Projects</h2>
+        <p class="text-xl mb-6">Custom 3D modeling, product visualizations, and motion animations. Perfect for high-end intros, digital products, and cinematic sequences that require more than real-world footage.</p>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 items-center gap-12 relative">
+      <div class="space-y-8 relative z-10">
+        <h1 class="text-6xl md:text-8xl leading-none">
+          Creative <br> Content <br> Agency<span class="text-[var(--marker-red)] exc-mark">!</span>
+        </h1>
+        <p class="text-2xl md:text-3xl max-w-md opacity-90">
+          We turn wild ideas into high-impact social stories. Documentaries, Reels, Advertising &amp; Podcasts.
+        </p>
+      </div>
+      <div class="relative group">
+        <div class="absolute -inset-4 bg-[var(--muted-paper)] wobbly-md rotate-3 -z-10"></div>
+        <div class="relative p-4 bg-white border-[3px] border-[var(--pencil)] wobbly-md -rotate-2 hard-shadow-lg transition-transform hover:rotate-1 duration-300">
+          <div class="absolute top-6 left-6 w-12 h-12 border-t-4 border-l-4 border-[var(--pencil)] opacity-30"></div>
+          <div class="absolute bottom-6 right-6 w-12 h-12 border-b-4 border-r-4 border-[var(--pencil)] opacity-30"></div>
+          <img src="https://placehold.co/600x400/1a1a1a/888?text=Image" alt="Studio" class="w-full h-auto wobbly-md grayscale hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1a1a1a/888?text=Image';">
+        </div>
+        <div class="hidden md:flex absolute -bottom-10 -left-10 w-24 h-24 bg-[var(--marker-red)] text-white wobbly-border hard-shadow flex-items-center justify-center p-4 animate-bounce-slow z-20">
+          <span class="text-center font-bold text-sm leading-tight pt-1">TOP<br>RATED<br>STUDIO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white/40 border-y-2 border-dashed border-[var(--pencil)]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-20">
+          <h2 class="text-5xl md:text-6xl mb-4">Our Creative Arsenal</h2>
+          <p class="text-2xl text-[var(--pencil)]/70 wavy-underline inline-block px-4">Everything you need for viral impact</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <a href="#service-docs" class="relative bg-white p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-1 hover:-rotate-1 transition-transform group block">
+            <div class="tape-effect"></div>
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--pencil)] flex items-center justify-center mb-6 group-hover:bg-[var(--marker-red)] transition-colors">
+              <iconify-icon icon="lucide:clapperboard" class="text-3xl"></iconify-icon>
+            </div>
+            <h3 class="text-3xl mb-4">Documentaries</h3>
+            <p class="text-xl">Long-form cinematic storytelling that builds deep brand authority.</p>
+          </a>
+          <a href="#service-reels" class="relative bg-[#fff9c4] p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-2 hover:rotate-1 transition-transform group block">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[var(--marker-red)] rounded-full border-2 border-[var(--pencil)]"></div>
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--pencil)] flex items-center justify-center mb-6 group-hover:bg-[var(--pen-blue)] group-hover:text-white transition-colors">
+              <iconify-icon icon="lucide:smartphone" class="text-3xl"></iconify-icon>
+            </div>
+            <h3 class="text-3xl mb-4">Viral Reels</h3>
+            <p class="text-xl">Vertical content engineered to stop the scroll and trend instantly.</p>
+          </a>
+          <a href="#service-ads" class="relative bg-white p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-2 hover:-rotate-1 transition-transform group block">
+            <div class="tape-effect"></div>
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--pencil)] flex items-center justify-center mb-6 group-hover:bg-[var(--marker-red)] transition-colors">
+              <iconify-icon icon="lucide:megaphone" class="text-3xl"></iconify-icon>
+            </div>
+            <h3 class="text-3xl mb-4">Advertising</h3>
+            <p class="text-xl">Conversion-focused visuals that grow your revenue through strategic placements.</p>
+          </a>
+          <a href="#service-pod" class="relative bg-[#e3f2fd] p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-1 hover:rotate-2 transition-transform group block">
+             <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[var(--pen-blue)] rounded-full border-2 border-[var(--pencil)]"></div>
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--pencil)] flex items-center justify-center mb-6 group-hover:bg-[var(--marker-red)] transition-colors">
+              <iconify-icon icon="lucide:mic" class="text-3xl"></iconify-icon>
+            </div>
+            <h3 class="text-3xl mb-4">Podcasts</h3>
+            <p class="text-xl">Professional audio &amp; video for shows that establish authority.</p>
+          </a>
+          <!-- New 3D Projects Card -->
+          <a href="#service-3d" class="relative bg-[#fff9c4] p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-1 hover:-rotate-2 transition-transform group block">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[var(--pen-blue)] rounded-full border-2 border-[var(--pencil)]"></div>
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--pencil)] flex items-center justify-center mb-6 group-hover:bg-[var(--marker-red)] group-hover:text-white transition-colors">
+              <iconify-icon icon="lucide:layers" class="text-3xl"></iconify-icon>
+            </div>
+            <h3 class="text-3xl mb-4">3D Projects</h3>
+            <p class="text-xl">High-end CGI, modeling, and motion sequences to give your brand a dimension of depth.</p>
+            <div class="absolute bottom-4 right-4 bg-[var(--marker-red)] text-white text-sm font-bold px-2 py-1 rotate-12 wobbly-border">New!</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="py-24 max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl mb-6">Our Case Studies</h2>
+        <p class="text-2xl opacity-80">Real results from real creative challenges.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="p-8 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-1 hover:rotate-0 transition-all">
+          <h4 class="text-3xl mb-4">Fashion Forward</h4>
+          <p class="text-xl mb-4 italic">Challenge: Low engagement on Instagram reels.</p>
+          <p class="text-xl font-bold text-[var(--marker-red)]">Result: 450% increase in profile visits.</p>
+        </div>
+        <div class="p-8 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-1 hover:rotate-0 transition-all">
+          <h4 class="text-3xl mb-4">Tech Talk Series</h4>
+          <p class="text-xl mb-4 italic">Challenge: Converting papers into video bits.</p>
+          <p class="text-xl font-bold text-[var(--pen-blue)]">Result: 50k+ new YouTube subscribers.</p>
+        </div>
+        <div class="p-8 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-2 hover:rotate-0 transition-all">
+          <h4 class="text-3xl mb-4">The Urban Nomad</h4>
+          <p class="text-xl mb-4 italic">Challenge: Travel gear in a saturated market.</p>
+          <p class="text-xl font-bold text-[var(--marker-red)]">Result: 2M+ organic account reach.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Client Feedback Section -->
+    <section id="feedback" class="py-24 bg-white/40 border-t-2 border-dashed border-[var(--pencil)]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl mb-4">What Our Clients Say</h2>
+          <p class="text-2xl">Don't take our word for it—listen to our creative partners.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div class="relative bg-white p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-1">
+            <iconify-icon icon="lucide:quote" class="text-4xl text-[var(--marker-red)] mb-4"></iconify-icon>
+            <p class="text-xl mb-6 italic">"CS Production didn't just make a video; they captured our soul. Our engagement numbers have never been higher."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-[var(--muted-paper)] wobbly-border"></div>
+              <div>
+                <h4 class="text-xl font-bold">James Miller</h4>
+                <p class="opacity-60 text-sm">CEO, Urban Trend</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative bg-white p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-1">
+            <iconify-icon icon="lucide:quote" class="text-4xl text-[var(--pen-blue)] mb-4"></iconify-icon>
+            <p class="text-xl mb-6 italic">"The advertising strategy they implemented was a game-changer. Our ROI increased by 3x in just two months."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-[var(--muted-paper)] wobbly-border"></div>
+              <div>
+                <h4 class="text-xl font-bold">Sarah Jenkins</h4>
+                <p class="opacity-60 text-sm">Marketing Lead, Nexus Tech</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative bg-white p-8 border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-2">
+            <iconify-icon icon="lucide:quote" class="text-4xl text-[var(--marker-red)] mb-4"></iconify-icon>
+            <p class="text-xl mb-6 italic">"Simply the best in the business. Their 3D intro completely elevated our YouTube channel's production value."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-[var(--muted-paper)] wobbly-border"></div>
+              <div>
+                <h4 class="text-xl font-bold">David K.</h4>
+                <p class="opacity-60 text-sm">Content Creator</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section id="team" class="py-24 bg-[var(--muted-paper)]/30">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-20">
+          <h2 class="text-5xl md:text-6xl mb-4">Meet the Creative Minds</h2>
+          <p class="text-2xl">The humans behind the screens of CS Production.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div class="text-center p-6 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-1 hover:rotate-1 transition-all group">
+            <div class="w-32 h-32 bg-[var(--muted-paper)] border-[3px] border-[var(--pencil)] wobbly-border mx-auto mb-6 flex items-center justify-center overflow-hidden">
+              <iconify-icon icon="lucide:user" class="text-6xl opacity-20"></iconify-icon>
+            </div>
+            <h3 class="text-2xl mb-1">Leo Sterling</h3>
+            <p class="text-lg text-[var(--marker-red)] font-bold mb-4">Founder &amp; Director</p>
+          </div>
+          <div class="text-center p-6 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-2 hover:rotate-0 transition-all group">
+            <div class="w-32 h-32 bg-[var(--muted-paper)] border-[3px] border-[var(--pencil)] wobbly-border mx-auto mb-6 flex items-center justify-center overflow-hidden">
+              <iconify-icon icon="lucide:user" class="text-6xl opacity-20"></iconify-icon>
+            </div>
+            <h3 class="text-2xl mb-1">Ava Chen</h3>
+            <p class="text-lg text-[var(--pen-blue)] font-bold mb-4">Head of Content</p>
+          </div>
+          <div class="text-center p-6 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow -rotate-2 hover:rotate-0 transition-all group">
+            <div class="w-32 h-32 bg-[var(--muted-paper)] border-[3px] border-[var(--pencil)] wobbly-border mx-auto mb-6 flex items-center justify-center overflow-hidden">
+              <iconify-icon icon="lucide:user" class="text-6xl opacity-20"></iconify-icon>
+            </div>
+            <h3 class="text-2xl mb-1">Marcus Thorne</h3>
+            <p class="text-lg text-[var(--marker-red)] font-bold mb-4">Lead Cinematographer</p>
+          </div>
+          <div class="text-center p-6 bg-white border-[3px] border-[var(--pencil)] wobbly-md hard-shadow rotate-1 hover:rotate-0 transition-all group">
+            <div class="w-32 h-32 bg-[var(--muted-paper)] border-[3px] border-[var(--pencil)] wobbly-border mx-auto mb-6 flex items-center justify-center overflow-hidden">
+              <iconify-icon icon="lucide:user" class="text-6xl opacity-20"></iconify-icon>
+            </div>
+            <h3 class="text-2xl mb-1">Sophie Bell</h3>
+            <p class="text-lg text-[var(--pen-blue)] font-bold mb-4">Audio Engineer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="pt-24 pb-12">
+      <div class="max-w-6xl mx-auto px-6 border-t-2 border-dashed border-[var(--pencil)] pt-12">
+        <div class="grid md:grid-cols-2 gap-12 mb-16">
+          <div>
+            <h4 class="text-3xl font-bold mb-6 wavy-underline inline-block">CS Production</h4>
+            <p class="text-2xl max-w-sm mb-6">Defining the aesthetic of the modern creator economy. One frame at a time.</p>
+            <div class="flex gap-4">
+              <a href="#" id="social-ig-link" class="w-12 h-12 border-2 border-[var(--pencil)] wobbly-border flex items-center justify-center hover:bg-[var(--pen-blue)] hover:text-white transition-colors">
+                <iconify-icon icon="lucide:instagram" class="text-2xl"></iconify-icon>
+              </a>
+              <a href="#" id="social-li-link" class="w-12 h-12 border-2 border-[var(--pencil)] wobbly-border flex items-center justify-center hover:bg-[var(--pen-blue)] hover:text-white transition-colors">
+                <iconify-icon icon="lucide:linkedin" class="text-2xl"></iconify-icon>
+              </a>
+              <a href="#" id="social-wa-link" class="w-12 h-12 border-2 border-[var(--pencil)] wobbly-border flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors">
+                <iconify-icon icon="lucide:phone" class="text-2xl"></iconify-icon>
+              </a>
+              <a href="#" id="social-tw-link" class="w-12 h-12 border-2 border-[var(--pencil)] wobbly-border flex items-center justify-center hover:bg-[var(--pen-blue)] hover:text-white transition-colors">
+                <iconify-icon icon="lucide:twitter" class="text-2xl"></iconify-icon>
+              </a>
+            </div>
+          </div>
+          <div class="text-right flex flex-col items-end">
+            <h4 class="text-2xl font-bold mb-6">Talk to Us</h4>
+            <p class="text-xl mb-4">hello@csproduction.studio</p>
+            <p class="text-xl font-bold underline">WhatsApp: +1 (555) 123-DRAW</p>
+            <div class="mt-6 p-4 bg-[var(--muted-paper)]/30 border-2 border-dashed border-[var(--pencil)] wobbly-border rotate-2">
+              <span class="font-bold">Office hours:</span><br>Whenever creativity strikes.
+            </div>
+          </div>
+        </div>
+        <div class="text-center text-lg opacity-60 border-t border-[var(--muted-paper)] pt-8">
+          © 2024 CS Production. Drawn with ♥ for the creative community.
+        </div>
+      </div>
+    </footer>
+  </div>
+</body></html>
