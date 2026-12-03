@@ -11,8 +11,8 @@ require_admin();
 $v->assertValid();
 
 $stmt = db()->prepare(
-    'INSERT INTO youtube_videos (title, description, youtube_url, display_order, is_published)
-     VALUES (:title, :description, :youtube_url, :display_order, :is_published)'
+    'INSERT INTO youtube_videos (title, description, youtube_url, category, display_order, is_published)
+     VALUES (:title, :description, :youtube_url, :category, :display_order, :is_published)'
 );
 $stmt->execute($d);
 

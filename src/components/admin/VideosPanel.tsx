@@ -1,12 +1,14 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { ExternalLink, Loader2, Pencil, Plus, Trash2 } from 'lucide-react'
+import { videoCategories } from '../../config/site'
 import { hasErrors, validateVideo, type FieldErrors } from '../../lib/validation'
+import { mediaPlatform } from '../../lib/media'
 import { getYouTubeId, youTubeThumbnail } from '../../lib/youtube'
 import { ApiError } from '../../services/api'
 import { videoService } from '../../services/videoService'
 import type { Video, VideoInput } from '../../services/types'
 import Button from '../ui/Button'
-import Input, { Field, Textarea, describedBy } from '../ui/Input'
+import Input, { Field, Select, Textarea, describedBy } from '../ui/Input'
 import Modal from '../ui/Modal'
 import { ConfirmDelete, PanelHeader, StatusPill, Toast, Toggle } from './shared'
 
@@ -49,14 +51,21 @@ function VideoForm({
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
-      <Field id="video-url" label="YouTube link" hint="Paste the normal YouTube address. Videos stay on YouTube; nothing is uploaded here." error={errors.youtubeUrl}>
-        <Input id="video-url" type="url" value={v.youtubeUrl} onChange={(e) => set('youtubeUrl', e.target.value)} invalid={!!errors.youtubeUrl} aria-describedby={describedBy('video-url', errors.youtubeUrl, 'hint')} placeholder="https://www.youtube.com/watch?v=…" maxLength={255} />
+      <Field id="video-url" label="Video link" hint="Paste a YouTube link or an Instagram reel link. Nothing is uploaded here." error={errors.youtubeUrl}>
+        <Input id="video-url" type="url" value={v.youtubeUrl} onChange={(e) => set('youtubeUrl', e.target.value)} invalid={!!errors.youtubeUrl} aria-describedby={describedBy('video-url', errors.youtubeUrl, 'hint')} placeholder="https://youtu.be/… or https://www.instagram.com/reel/…" maxLength={255} />
       </Field>
       {previewId && (
         <img src={youTubeThumbnail(previewId)} alt="Thumbnail preview of the linked video" className="aspect-video w-full max-w-xs rounded-wobblySm border-2 border-pencil object-cover" />
       )}
       <Field id="video-title" label="Title" error={errors.title}>
         <Input id="video-title" value={v.title} onChange={(e) => set('title', e.target.value)} invalid={!!errors.title} aria-describedby={describedBy('video-title', errors.title)} maxLength={150} />
+      </Field>
+      <Field id="video-category" label="Section" hint="This decides where the video appears on the website." error={errors.category}>
+        <Select id="video-category" value={v.category} onChange={(e) => set('category', e.target.value)} invalid={!!errors.category} aria-describedby={describedBy('video-category', errors.category, 'hint')}>
+          {videoCategories.map((category) => (
+            <option key={category} value={category}>{category}</option>
+          ))}
+        </Select>
       </Field>
       <Field id="video-description" label="Description" optional error={errors.description}>
         <Textarea id="video-description" value={v.description} onChange={(e) => set('description', e.target.value)} invalid={!!errors.description} aria-describedby={describedBy('video-description', errors.description)} rows={3} maxLength={1000} />
@@ -126,7 +135,7 @@ export default function VideosPanel({
 
   return (
     <div>
-      <PanelHeader title="YouTube Videos">
+      <PanelHeader title="Videos">
         <Button variant="accent" onClick={() => setEditing('new')}>
           <Plus aria-hidden className="h-5 w-5" /> Add video
         </Button>
@@ -139,12 +148,15 @@ export default function VideosPanel({
         <ul className="space-y-4">
           {sorted.map((v) => {
             const id = getYouTubeId(v.youtubeUrl)
+            const platform = mediaPlatform(v.youtubeUrl)
             return (
               <li key={v.id} className="flex flex-col gap-4 rounded-wobblyMd border-[3px] border-pencil bg-white p-4 shadow-hard sm:flex-row sm:items-center">
                 {id && <img src={youTubeThumbnail(id)} alt="" loading="lazy" className="aspect-video w-full rounded-wobblySm border-2 border-pencil object-cover sm:w-48" />}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full border-2 border-pencil px-2 text-base" title="Display order">#{v.displayOrder}</span>
+                    <span className="rounded-full border-2 border-pencil bg-postit px-2 text-base">{v.category}</span>
+                    <span className="rounded-full border-2 border-pencil px-2 text-base">{platform === 'instagram' ? 'Instagram' : 'YouTube'}</span>
                     <StatusPill on={v.isPublished} onLabel="Published" offLabel="Hidden" />
                   </div>
                   <p className="mt-1 text-2xl font-bold">{v.title}</p>
@@ -173,7 +185,7 @@ export default function VideosPanel({
             key={editing === 'new' ? 'new' : editing.id}
             initial={
               editing === 'new'
-                ? { title: '', description: '', youtubeUrl: '', displayOrder: nextOrder, isPublished: true }
+                ? { title: '', description: '', youtubeUrl: '', category: videoCategories[0], displayOrder: nextOrder, isPublished: true }
                 : editing
             }
             onCancel={() => setEditing(null)}

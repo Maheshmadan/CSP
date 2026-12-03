@@ -55,14 +55,17 @@ export interface Video {
   id: number
   title: string
   description: string
+  /** YouTube watch URL or Instagram reel URL. */
   youtubeUrl: string
+  /** Which block of the public work section this video belongs to. */
+  category: string
   displayOrder: number
   isPublished: boolean
   createdAt: string
   updatedAt: string
 }
 
-export type VideoInput = Pick<Video, 'title' | 'description' | 'youtubeUrl' | 'displayOrder' | 'isPublished'>
+export type VideoInput = Pick<Video, 'title' | 'description' | 'youtubeUrl' | 'category' | 'displayOrder' | 'isPublished'>
 
 export interface AdminUser {
   id: number

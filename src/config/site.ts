@@ -11,11 +11,11 @@ import { Clapperboard, Layers, Megaphone, Mic, Smartphone } from 'lucide-react'
 export const business = {
   name: 'CS Production',
   tagline: 'Defining the aesthetic of the modern creator economy. One frame at a time.',
-  // TODO: confirm real contact details with the client.
+  // TODO: confirm the public email with the client.
   email: 'hello@csproduction.studio',
-  whatsappDisplay: '+1 (555) 123-DRAW',
-  /** Digits only, with country code, e.g. '15551234567'. Empty = no WhatsApp link. */
-  whatsappNumber: '',
+  whatsappDisplay: '+91 78218 72925',
+  /** Digits only, with country code. Empty = no WhatsApp link. */
+  whatsappNumber: '917821872925',
   officeHours: 'Whenever creativity strikes.',
   /** Leave a URL empty to hide that icon. */
   social: {
@@ -148,14 +148,16 @@ export const caseStudies = [
   },
 ] as const
 
-export const portfolio = [
-  { title: 'Documentary Project A', text: 'Long-form feature for TechCorp.', rotate: 'rotate-1' },
-  { title: 'Viral Reel Pack X', text: '30-day vertical content strategy.', rotate: '-rotate-1' },
-  { title: 'Ad Campaign 2024', text: 'Nationwide social media ads.', rotate: 'rotate-2' },
-  { title: '3D Intro Animation', text: 'High-end CGI intro for vloggers.', rotate: '-rotate-2' },
-  { title: 'Podcast Season 1', text: 'Audio & Video production.', rotate: 'rotate-1' },
-  { title: 'Creative Commercial', text: 'Bespoke brand story.', rotate: '-rotate-1' },
-]
+/** Sections a video can be filed under. The public page groups published videos by this label. */
+export const videoCategories = [
+  'Documentaries',
+  'Podcasts',
+  'Advertisement',
+  'Viral Reels',
+  'Matrix Science Academy',
+] as const
+
+export type VideoCategory = (typeof videoCategories)[number]
 
 export const team = [
   { name: 'Leo Sterling', role: 'Founder & Director', accent: 'marker', rotate: '-rotate-1 hover:rotate-1', photo: '' },

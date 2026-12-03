@@ -1,7 +1,7 @@
 import { isDemoMode } from '../config/environment'
-import { getYouTubeId, youTubeWatchUrl } from '../lib/youtube'
+import { normalizeMediaUrl } from '../lib/media'
 import { apiRequest } from './api'
-import { clone, demoDb, demoDelay, nextId, notFound } from './demoStore'
+import { clone, demoDb, demoDelay, nextId, notFound, saveDemoVideos } from './demoStore'
 import type { Video, VideoInput } from './types'
 
 export interface VideoService {
@@ -14,16 +14,14 @@ export interface VideoService {
   remove(id: number): Promise<void>
 }
 
-const clean = (i: VideoInput): VideoInput => {
-  const id = getYouTubeId(i.youtubeUrl)
-  return {
-    title: i.title.trim(),
-    description: i.description.trim(),
-    youtubeUrl: id ? youTubeWatchUrl(id) : i.youtubeUrl.trim(),
-    displayOrder: i.displayOrder,
-    isPublished: i.isPublished,
-  }
-}
+const clean = (i: VideoInput): VideoInput => ({
+  title: i.title.trim(),
+  description: i.description.trim(),
+  youtubeUrl: normalizeMediaUrl(i.youtubeUrl) ?? i.youtubeUrl.trim(),
+  category: i.category.trim(),
+  displayOrder: i.displayOrder,
+  isPublished: i.isPublished,
+})
 
 const byOrder = (a: Video, b: Video) => a.displayOrder - b.displayOrder || a.id - b.id
 
@@ -55,12 +53,14 @@ const demoVideoService: VideoService = {
     const now = new Date().toISOString()
     const row: Video = { id: nextId(demoDb().videos), ...clean(input), createdAt: now, updatedAt: now }
     demoDb().videos.push(row)
+    saveDemoVideos()
     return clone(row)
   },
   async update(id, input) {
     await demoDelay()
     const row = demoDb().videos.find((v) => v.id === id) ?? notFound()
     Object.assign(row, clean(input), { updatedAt: new Date().toISOString() })
+    saveDemoVideos()
     return clone(row)
   },
   async remove(id) {
@@ -68,6 +68,7 @@ const demoVideoService: VideoService = {
     const idx = demoDb().videos.findIndex((v) => v.id === id)
     if (idx === -1) notFound()
     demoDb().videos.splice(idx, 1)
+    saveDemoVideos()
   },
 }
 

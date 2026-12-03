@@ -9,7 +9,8 @@ function validated_video(array $body): array
     $data = [
         'title' => $v->string('title', 2, 150, 'Title'),
         'description' => $v->string('description', 0, 1000, 'Description', false),
-        'youtube_url' => $v->youtubeUrl('youtubeUrl'),
+        'youtube_url' => $v->mediaUrl('youtubeUrl'),
+        'category' => $v->videoCategory('category'),
         'display_order' => $v->int('displayOrder', 0, 9999, 'Display order'),
         'is_published' => $v->bool('isPublished') ? 1 : 0,
     ];

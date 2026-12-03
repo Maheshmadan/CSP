@@ -14,7 +14,7 @@ $v->assertValid();
 find_or_404('youtube_videos', $id, 'Video');
 $stmt = db()->prepare(
     'UPDATE youtube_videos SET title = :title, description = :description, youtube_url = :youtube_url,
-            display_order = :display_order, is_published = :is_published
+            category = :category, display_order = :display_order, is_published = :is_published
      WHERE id = :id'
 );
 $stmt->execute($d + ['id' => $id]);

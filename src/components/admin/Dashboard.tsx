@@ -96,7 +96,7 @@ export default function Dashboard({
               CS <span className="text-marker">Production</span>
             </a>
             <span className="text-xl opacity-60">Admin</span>
-            {demo && <DemoBadge>Demo mode: mock data, nothing is saved</DemoBadge>}
+            {demo && <DemoBadge>Demo mode: video edits stay in this browser</DemoBadge>}
           </div>
           <div className="flex flex-wrap items-center gap-4 text-lg">
             <span className="opacity-70">Signed in as {user.name}</span>

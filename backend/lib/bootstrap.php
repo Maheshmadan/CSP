@@ -384,16 +384,35 @@ final class Validator
     /** Returns a normalised https://www.youtube.com/watch?v=ID URL. */
     public function youtubeUrl(string $key): string
     {
-        $value = $this->string($key, 11, 255, 'YouTube link');
+        return $this->mediaUrl($key);
+    }
+
+    /** YouTube watch URL or Instagram reel URL, stored in youtube_url. */
+    public function mediaUrl(string $key): string
+    {
+        $value = $this->string($key, 11, 255, 'Video link');
         if (isset($this->errors[$key])) {
             return '';
         }
         $id = youtube_id($value);
-        if ($id === null) {
-            $this->errors[$key] = 'Please enter a valid YouTube video link.';
-            return '';
+        if ($id !== null) {
+            return 'https://www.youtube.com/watch?v=' . $id;
         }
-        return 'https://www.youtube.com/watch?v=' . $id;
+        $code = instagram_reel_code($value);
+        if ($code !== null) {
+            return 'https://www.instagram.com/reel/' . $code . '/';
+        }
+        $this->errors[$key] = 'Paste a YouTube link or an Instagram reel link.';
+        return '';
+    }
+
+    public function videoCategory(string $key): string
+    {
+        $value = $this->string($key, 2, 80, 'Section');
+        if (!isset($this->errors[$key]) && !in_array($value, video_categories(), true)) {
+            $this->errors[$key] = 'Please choose a section.';
+        }
+        return $value;
     }
 
     public function id(): int
@@ -433,6 +452,28 @@ function youtube_id(string $url): ?string
         }
     }
     return ($id !== null && preg_match('/^[\w-]{11}$/', $id)) ? $id : null;
+}
+
+/** @return list<string> */
+function video_categories(): array
+{
+    return ['Documentaries', 'Podcasts', 'Advertisement', 'Viral Reels', 'Matrix Science Academy'];
+}
+
+function instagram_reel_code(string $url): ?string
+{
+    $parts = parse_url(trim($url));
+    if (!$parts || !isset($parts['host'], $parts['path'])) {
+        return null;
+    }
+    $host = preg_replace('/^www\./', '', strtolower($parts['host']));
+    if ($host !== 'instagram.com') {
+        return null;
+    }
+    if (!preg_match('#/reel/([\w-]+)#', $parts['path'], $m)) {
+        return null;
+    }
+    return $m[1];
 }
 
 // ---------------------------------------------------------------- mappers (DB row -> API JSON)
@@ -479,6 +520,7 @@ function map_video(array $r): array
         'title' => $r['title'],
         'description' => $r['description'] ?? '',
         'youtubeUrl' => $r['youtube_url'],
+        'category' => $r['category'] ?? 'Documentaries',
         'displayOrder' => (int) $r['display_order'],
         'isPublished' => (bool) $r['is_published'],
         'createdAt' => iso_utc($r['created_at']),

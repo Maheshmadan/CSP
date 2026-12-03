@@ -5,8 +5,8 @@
  * when VITE_APP_MODE=demo. In production, reviews, videos and enquiries come
  * from MariaDB through the PHP API, and this folder is never imported by the API path.
  *
- * Testimonial text comes from the CS Production design mock-up. Videos are
- * Blender Foundation open movies used as stand-ins for the agency's own work.
+ * Testimonial text comes from the CS Production design mock-up. The starting
+ * video list is the agency's own YouTube films and Instagram reels.
  */
 import type { ContactRequest, Review, Video } from '../../services/types'
 
@@ -62,47 +62,35 @@ export const demoReviews: Review[] = [
   },
 ]
 
+const clip = (id: number, title: string, youtubeUrl: string, category: string, displayOrder: number): Video => ({
+  id,
+  title,
+  description: '',
+  youtubeUrl,
+  category,
+  displayOrder,
+  isPublished: true,
+  createdAt: daysAgo(30),
+  updatedAt: daysAgo(30),
+})
+
+/** Starting list for the demo admin. Edits are kept in this browser and shown on the public page. */
 export const demoVideos: Video[] = [
-  {
-    id: 1,
-    title: 'Sample: Cinematic VFX Short',
-    description: 'Stand-in for a documentary or brand film. (Tears of Steel, Blender open movie.)',
-    youtubeUrl: 'https://www.youtube.com/watch?v=R6MlUcmOul8',
-    displayOrder: 1,
-    isPublished: true,
-    createdAt: daysAgo(60),
-    updatedAt: daysAgo(60),
-  },
-  {
-    id: 2,
-    title: 'Sample: Animated Story',
-    description: 'Stand-in for a 3D project or animated intro. (Sprite Fright, Blender open movie.)',
-    youtubeUrl: 'https://www.youtube.com/watch?v=_cMxraX_5RE',
-    displayOrder: 2,
-    isPublished: true,
-    createdAt: daysAgo(45),
-    updatedAt: daysAgo(45),
-  },
-  {
-    id: 3,
-    title: 'Sample: Action Sequence',
-    description: 'Stand-in for an advertising spot. (Agent 327, Blender open movie.)',
-    youtubeUrl: 'https://www.youtube.com/watch?v=mN0zPOpADL4',
-    displayOrder: 3,
-    isPublished: true,
-    createdAt: daysAgo(30),
-    updatedAt: daysAgo(30),
-  },
-  {
-    id: 4,
-    title: 'Sample: Short-form Comedy',
-    description: 'Stand-in for a viral reel. (Caminandes 2, Blender animated short.)',
-    youtubeUrl: 'https://www.youtube.com/watch?v=Z4C82eyhwgU',
-    displayOrder: 4,
-    isPublished: false,
-    createdAt: daysAgo(5),
-    updatedAt: daysAgo(5),
-  },
+  clip(1, 'Adanchot Documentary', 'https://www.youtube.com/watch?v=eG_hCuK9r90', 'Documentaries', 1),
+  clip(2, 'Mahaganpati Documentary', 'https://www.youtube.com/watch?v=3iC2rbgSwXM', 'Documentaries', 2),
+  clip(3, 'Adanchot Podcast', 'https://www.youtube.com/watch?v=ifKqHINpDb4', 'Podcasts', 3),
+  clip(4, 'Adanchot Podcast', 'https://www.youtube.com/watch?v=orGExGPL1HY', 'Podcasts', 4),
+  clip(5, 'Hell Energy', 'https://www.instagram.com/reel/DBbXrJCyvM2/', 'Advertisement', 5),
+  clip(6, 'Vankateshwar Chai', 'https://www.instagram.com/reel/DcEDJlVSucY/', 'Advertisement', 6),
+  clip(7, 'Matrix Rahatani', 'https://www.instagram.com/reel/DRNAOcBDf7d/', 'Advertisement', 7),
+  clip(8, 'Matrix Nigdi', 'https://www.instagram.com/reel/DZU5q4FuC7j/', 'Advertisement', 8),
+  clip(9, 'AI Advertisement', 'https://www.instagram.com/reel/DbAzoSkhzX1/', 'Advertisement', 9),
+  clip(10, 'Symbiosis', 'https://www.instagram.com/reel/DS2Ea3VghFk/', 'Advertisement', 10),
+  clip(11, 'Viral Reel', 'https://www.instagram.com/reel/DLFZE6CIjsh/', 'Viral Reels', 11),
+  clip(12, 'Viral Reel', 'https://www.instagram.com/reel/DbN77uqMHNW/', 'Viral Reels', 12),
+  clip(13, 'Viral Reel', 'https://www.instagram.com/reel/DQzTGg3DG2f/', 'Viral Reels', 13),
+  clip(14, 'Matrix Science Academy', 'https://www.instagram.com/reel/DcdhB7OOuFY/', 'Matrix Science Academy', 14),
+  clip(15, 'Matrix Science Academy', 'https://www.instagram.com/reel/DaxRUzjtSRO/', 'Matrix Science Academy', 15),
 ]
 
 /** Fictional enquiries for the demo admin dashboard (reserved example.* domains). */

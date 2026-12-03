@@ -1,11 +1,8 @@
-import { useState } from 'react'
-import { caseStudies, portfolio } from '../../config/site'
+import { caseStudies } from '../../config/site'
 import { cn } from '../../lib/cn'
 import Button from '../ui/Button'
-import Modal from '../ui/Modal'
 
 export default function CaseStudies() {
-  const [portfolioOpen, setPortfolioOpen] = useState(false)
 
   return (
     <section id="case-studies" className="mx-auto max-w-6xl px-6 py-24">
@@ -30,31 +27,11 @@ export default function CaseStudies() {
         ))}
       </div>
 
-      {/* The design includes a "Full Portfolio" popup with no trigger; this button opens it. */}
       <div className="mt-16 text-center">
-        <Button size="lg" onClick={() => setPortfolioOpen(true)} aria-haspopup="dialog">
+        <Button href="#videos" size="lg">
           See our full portfolio
         </Button>
       </div>
-
-      <Modal
-        open={portfolioOpen}
-        onClose={() => setPortfolioOpen(false)}
-        title="Our Full Portfolio"
-        className="max-w-5xl rotate-0 sm:p-8"
-        titleClassName="mb-12 text-center text-5xl underline decoration-dashed underline-offset-8"
-      >
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {portfolio.map((p) => (
-            <div key={p.title} className={cn('rounded-wobblyMd border-[3px] border-pencil p-4', p.rotate)}>
-              {/* TODO: replace with project thumbnails. */}
-              <div className="mb-4 h-48 rounded-wobblyMd bg-muted" aria-hidden />
-              <h3 className="text-2xl">{p.title}</h3>
-              <p className="opacity-70">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </Modal>
     </section>
   )
 }

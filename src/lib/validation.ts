@@ -2,9 +2,9 @@
  * Client-side validation. The PHP API repeats every rule on the server;
  * these only give visitors instant feedback.
  */
-import { serviceInterestOptions } from '../config/site'
+import { serviceInterestOptions, videoCategories } from '../config/site'
 import type { ContactInput, ReviewInput, VideoInput } from '../services/types'
-import { getYouTubeId } from './youtube'
+import { normalizeMediaUrl } from './media'
 
 export type FieldErrors<T> = Partial<Record<keyof T, string>>
 
@@ -71,7 +71,8 @@ export function validateVideo(v: VideoInput): FieldErrors<VideoInput> {
   const title = v.title.trim()
   if (title.length < 2 || title.length > 150) e.title = 'Title must be 2 to 150 characters.'
   if (v.description.trim().length > 1000) e.description = 'Keep the description under 1000 characters.'
-  if (!getYouTubeId(v.youtubeUrl)) e.youtubeUrl = 'Paste a valid YouTube link (youtube.com/watch?v=…, youtu.be/…, or /shorts/…).'
+  if (!normalizeMediaUrl(v.youtubeUrl)) e.youtubeUrl = 'Paste a YouTube link or an Instagram reel link.'
+  if (!(videoCategories as readonly string[]).includes(v.category)) e.category = 'Please choose a section.'
   if (!Number.isInteger(v.displayOrder) || v.displayOrder < 0 || v.displayOrder > 9999)
     e.displayOrder = 'Display order must be a whole number from 0 to 9999.'
   return e
